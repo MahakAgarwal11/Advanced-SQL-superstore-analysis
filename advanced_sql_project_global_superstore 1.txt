@@ -1,0 +1,24 @@
+select* from superstore_people_data;	
+
+select* from superstore_returns_data;	
+
+select* from superstore_data123;	
+
+select o.customer_name,o.sales_clean,o.order_id,r.returned from superstore_data123 o inner join superstore_returns_data r on o.order_id=r.order_id;
+
+select o.order_id,r.returned from superstore_data123 o left join superstore_returns_data r on o.order_id=r.order_id;
+
+select o.order_id, o.customer_name,o.region,p.person from superstore_data123 o inner join superstore_people_data p on o.region=p.region;
+
+select o.order_id,o.customer_name,o.region,p.person,r.returned from superstore_data123 o inner join superstore_returns_data r on o.order_id=r.order_id inner join superstore_people_data p on o.region=p.region;
+
+select customer_name,sum(sales_clean )as total_sales from superstore_data123 group by customer_name having sum(sales_clean)>(select avg(sales_clean) as average_sales from( select sum(total_sales) as total_sales from superstore_data123 group by customer_name));
+
+select product_name, sum(profit_clean) as total_profit from superstore_data123 group by product_name having sum(profit_clean)<(select avg(total_profit)from(select sum(profit_clean) as total_profit from superstore_data123));
+
+select order_id,profit_clean,case when profit_clean<0 then 'Loss'when profit_clean between 0 and 50000 then 'low_profit' else 'high_profit' end as profit_status from superstore_data123;
+
+select case when profit_clean <0 then 'loss' when profit_clean between 0 and 50000 then 'low_profit' else 'high_profit' end as profit_status, count(*) as total_orders from superstore_data123 group by case when profit_clean<0 then 'loss' when profit_clean between 0 and 50000 then 'low_profit' else 'high_profit' end;
+
+select region,sum(sales_clean) as total_sales from superstore_data123 group by region having sum(sales_clean)>(select avg(region_sales) from (select region,sum(sales_clean) as region_sales from superstore_data123 group by region));
+
